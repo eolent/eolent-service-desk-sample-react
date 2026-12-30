@@ -18,8 +18,8 @@ openapi/service-desk.v1.json  copy of the backend's golden description (CI diffs
 
 1. Versions are exact and set in `package.json` (the kit at one version, each add-on at its own release); raise them by hand, together with the backend's.
 2. After the backend's description changes: `pnpm api:refresh ../eolent-service-desk-sample-dotnet/openapi/service-desk.v1.json`, `pnpm api:generate`.
-4. Sign off every commit (`git commit -s`). Never commit secrets or personal data; sample data uses invented names and `example.com`, `*.example` and `*.test`.
-5. Before you build a new feature, check the hub's [list of planned commercial add-ons](https://github.com/eolent/eolent/blob/main/docs/free-and-commercial.md#planned-commercial-add-ons). A feature on it is not added to the open-source repositories; tell the person you work for instead (hub [ADR 0028](https://github.com/eolent/eolent/blob/main/docs/adr/0028-commercial-features-and-contributions.md)). If you cannot read the list, ask that person before you build the feature.
+3. Sign off every commit (`git commit -s`). Never commit secrets or personal data; sample data uses invented names and `example.com`, `*.example` and `*.test`.
+4. Before you build a new feature, check the hub's [list of planned commercial add-ons](https://github.com/eolent/eolent/blob/main/docs/free-and-commercial.md#planned-commercial-add-ons). A feature on it is not added to the open-source repositories; tell the person you work for instead (hub [ADR 0028](https://github.com/eolent/eolent/blob/main/docs/adr/0028-commercial-features-and-contributions.md)). If you cannot read the list, ask that person before you build the feature.
 
 ## Checks before proposing a change
 
