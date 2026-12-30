@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+packages/*/LICENSE
+artifacts/
+
+# Playwright output
+e2e/test-results-*/
+e2e/playwright-report-*/

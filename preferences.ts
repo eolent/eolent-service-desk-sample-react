@@ -1,0 +1,62 @@
+import { chooseCulture } from "@eolent/shell";
+import type { ThemeMode } from "@eolent/ui";
+
+/** The part of the Web Storage interface the preferences need, so a test passes a fake and a browser passes `localStorage`. */
+export interface PreferenceStore {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+export const preferenceKeys = {
+  token: "eolent.service-desk.token",
+  culture: "eolent.service-desk.culture",
+  theme: "eolent.service-desk.theme",
+} as const;
+
+const themes: readonly ThemeMode[] = ["light", "dark", "system"];
+
+/** Reads a value; a store that is missing, blocked or throws (a private window, blocked site data) answers `undefined`, and the application then works without it. */
+export function readPreference(store: PreferenceStore | undefined, key: string): string | undefined {
+  try {
+    return store?.getItem(key) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Writes a value, or removes it for `undefined`; a store that refuses is ignored. */
+export function writePreference(
+  store: PreferenceStore | undefined,
+  key: string,
+  value: string | undefined,
+): void {
+  try {
+    if (value === undefined) {
+      store?.removeItem(key);
+    } else {
+      store?.setItem(key, value);
+    }
+  } catch {
+    // The preference is a convenience: without storage it lasts until the page is reloaded.
+  }
+}
+
+export function readTheme(store: PreferenceStore | undefined): ThemeMode {
+  const value = readPreference(store, preferenceKeys.theme);
+  return themes.find((theme) => theme === value) ?? "system";
+}
+
+/** The saved culture, else the first language of the browser that the application has (one of the languages of the kit: `pt-BR` finds Brazilian Portuguese, `zh-TW` is not matched to Simplified Chinese), else English. */
+export function readCulture(store: PreferenceStore | undefined, browserLanguages: readonly string[]): string {
+  return chooseCulture(readPreference(store, preferenceKeys.culture) ?? null, browserLanguages);
+}
+
+/** The storage of the browser, or `undefined` where reaching it throws. */
+export function browserStore(kind: "local" | "session"): PreferenceStore | undefined {
+  try {
+    return kind === "local" ? window.localStorage : window.sessionStorage;
+  } catch {
+    return undefined;
+  }
+}
